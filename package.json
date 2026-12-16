@@ -19,11 +19,11 @@
   },
   "devDependencies": {
     "@types/escape-html": "^1.0.4",
-    "@types/node": "^26.6.7",
+    "@types/node": "^26.6.11",
     "tsx": "^4.23.15"
   },
   "dependencies": {
-    "@vector-im/matrix-bot-sdk": "^0.11.0-element.0",
+    "@vector-im/matrix-bot-sdk": "^0.12.0",
     "escape-html": "^1.0.3"
   }
 }
