@@ -105,6 +105,11 @@ export interface CommunityConfig {
     frequency_filter_event_types?: string[];
     frequency_filter_rate_limit?: number; // float, positive to enable
     inline_emoji_size_filter_max_height_pixels?: number; // whole number, positive to enable
+    unicode_escapes_filter_max_escapes?: number; // whole number, positive to enable
+    repetition_filter_max_repetitions?: number; // whole number, positive to enable
+    repetition_filter_min_pattern_length?: number; // whole number
+    repetition_filter_min_coverage?: number; // float
+    unknown_message_types_filter_known_message_types?: string[];
 }
 
 export interface ConfigDescription {
@@ -324,6 +329,31 @@ export const ConfigDescriptions: Record<string /* user-friendly name */, ConfigD
         property: "unsafe_signing_key_filter_enabled",
         description: "If true, events sent by servers with known-unsafe signing keys will be flagged as spam. Set to false to disable.",
         transformFn: toBoolean,
+    },
+    "max_unicode_characters": {
+        property: "unicode_escapes_filter_max_escapes",
+        description: "The maximum number of unicode escapes or characters allowed in a message. Note that non-English characters are encoded as unicode, and some emoji can take 2 or more characters. Set to 0 to disable.",
+        transformFn: toNumber,
+    },
+    "max_repeated_patterns": {
+        property: "repetition_filter_max_repetitions",
+        description: "The maximum number of repeated patterns allowed in a message. Set to 0 to disable.",
+        transformFn: toNumber,
+    },
+    "minimum_pattern_length": {
+        property: "repetition_filter_min_pattern_length",
+        description: "For `max_repeated_patterns`. The length of pattern to detect.",
+        transformFn: toNumber,
+    },
+    "minimum_pattern_coverage": {
+        property: "repetition_filter_min_coverage",
+        description: "For `max_repeated_patterns`. The fraction of the message which must contain repeated patterns. 1.0 requires the whole message, 0.8 requires just 80% of it.",
+        transformFn: toNumber,
+    },
+    "known_message_types": {
+        property: "unknown_message_types_filter_known_message_types",
+        description: "Message types NOT on this list will be considered spammy. Set to an empty list to disable (don't restrict message types).",
+        transformFn: toArray,
     },
 };
 
