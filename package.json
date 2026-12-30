@@ -19,8 +19,8 @@
   },
   "devDependencies": {
     "@types/escape-html": "^1.0.4",
-    "@types/node": "^26.6.11",
-    "tsx": "^4.23.15"
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16"
   },
   "dependencies": {
     "@vector-im/matrix-bot-sdk": "^0.12.0",
